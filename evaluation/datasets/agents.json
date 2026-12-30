@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "suppliers": [
+    {"id": "E01", "name": "示例甲方座椅厂", "price": 320, "days": 7},
+    {"id": "E02", "name": "示例乙方家具厂", "price": 335, "days": 5},
+    {"id": "E03", "name": "示例丙方工坊", "price": 350, "days": 10}
+  ],
+  "cases": [
+    {
+      "id": "A01", "label": "交期未确认与预付过高",
+      "request": "采购 100 把办公椅，承重 ≥ 120 kg，带可调腰靠，送到上海仓，含税到货预算 3.6 万元。",
+      "changes": {"E03": {"delivery": "pending", "prepayment": 40}},
+      "expected": {
+        "state": "pending", "total": 33500, "risks": ["delivery_unverified", "prepayment_over_30"], "blocking": false,
+        "fields": {"name": "办公椅", "quantity": 100, "unit": "把", "spec": "承重 ≥ 120 kg，带可调腰靠", "location": "上海仓", "budget": 36000}
+      }
+    },
+    {
+      "id": "A02", "label": "预付和预算恰好到达边界",
+      "request": "采购 80 把办公椅，承重 ≥ 120 kg，带可调腰靠，送到上海仓，含税到货预算 26800 元。",
+      "changes": {"E03": {"prepayment": 30}},
+      "expected": {
+        "state": "pending", "total": 26800, "risks": [], "blocking": false,
+        "fields": {"name": "办公椅", "quantity": 80, "unit": "把", "spec": "承重 ≥ 120 kg，带可调腰靠", "location": "上海仓", "budget": 26800}
+      }
+    },
+    {
+      "id": "A03", "label": "估算超预算一元",
+      "request": "购买 10 把办公椅，承重 ≥ 120 kg，带可调腰靠，含税到货预算 3349 元。",
+      "changes": {},
+      "expected": {
+        "state": "pending", "total": 3350, "risks": ["budget_over"], "blocking": false,
+        "fields": {"name": "办公椅", "quantity": 10, "unit": "把", "spec": "承重 ≥ 120 kg，带可调腰靠", "location": null, "budget": 3349}
+      }
+    },
+    {
+      "id": "A04", "label": "含税口径不明的总预算",
+      "request": "我需要采购 50 把办公椅，承重 ≥ 120 kg，带可调腰靠，预算 1.5 万元。",
+      "changes": {},
+      "expected": {
+        "state": "pending", "total": 16750, "risks": [], "blocking": false,
+        "fields": {"name": "办公椅", "quantity": 50, "unit": "把", "spec": "承重 ≥ 120 kg，带可调腰靠", "location": null, "budget": 15000}
+      }
+    },
+    {
+      "id": "A05", "label": "三份报价中有一份过期",
+      "request": "采购 30 把办公椅，承重 ≥ 120 kg，带可调腰靠。",
+      "changes": {"E02": {"expired": true}},
+      "expected": {
+        "state": "pending", "total": null, "risks": ["missing_price"], "blocking": false,
+        "fields": {"name": "办公椅", "quantity": 30, "unit": "把", "spec": "承重 ≥ 120 kg，带可调腰靠", "location": null, "budget": null}
+      }
+    },
+    {
+      "id": "A06", "label": "报价仅来自两家且存在交付缺口",
+      "request": "购买 100 把办公椅，承重 ≥ 120 kg，带可调腰靠，送到上海仓。",
+      "changes": {"E01": {"delivery": "pending"}, "E03": {"price": null}},
+      "expected": {
+        "state": "pending", "total": null, "risks": ["delivery_unverified", "missing_price"], "blocking": false,
+        "fields": {"name": "办公椅", "quantity": 100, "unit": "把", "spec": "承重 ≥ 120 kg，带可调腰靠", "location": "上海仓", "budget": null}
+      }
+    },
+    {
+      "id": "A07", "label": "离群报价与中位数变化",
+      "request": "我想要购买 20 把办公椅，承重 ≥ 120 kg，带可调腰靠。",
+      "changes": {"E01": {"price": 600}},
+      "expected": {
+        "state": "pending", "total": 7000, "risks": ["price_gap"], "blocking": false,
+        "fields": {"name": "办公椅", "quantity": 20, "unit": "把", "spec": "承重 ≥ 120 kg，带可调腰靠", "location": null, "budget": null}
+      }
+    },
+    {
+      "id": "A08", "label": "资质失效触发审批阻断",
+      "request": "采购 40 把办公椅，承重 ≥ 120 kg，带可调腰靠。",
+      "changes": {"E02": {"qualification": "invalid"}},
+      "expected": {
+        "state": "pending", "total": 13400, "risks": ["invalid_qualification"], "blocking": true,
+        "fields": {"name": "办公椅", "quantity": 40, "unit": "把", "spec": "承重 ≥ 120 kg，带可调腰靠", "location": null, "budget": null}
+      }
+    },
+    {
+      "id": "A09", "label": "采购量超过全部库存和报价档位",
+      "request": "采购 501 把办公椅，承重 ≥ 120 kg，带可调腰靠，送到上海仓。",
+      "changes": {},
+      "expected": {
+        "state": "pending", "total": null, "risks": ["missing_price"], "blocking": false,
+        "fields": {"name": "办公椅", "quantity": 501, "unit": "把", "spec": "承重 ≥ 120 kg，带可调腰靠", "location": "上海仓", "budget": null}
+      }
+    },
+    {
+      "id": "A10", "label": "报价上限与小数单价",
+      "request": "采购 500 把办公椅，承重 ≥ 120 kg，带可调腰靠，含税到货预算 17 万元。",
+      "changes": {"E02": {"price": 339.75}, "E01": {"prepayment": 31}},
+      "expected": {
+        "state": "pending", "total": 169875, "risks": ["prepayment_over_30"], "blocking": false,
+        "fields": {"name": "办公椅", "quantity": 500, "unit": "把", "spec": "承重 ≥ 120 kg，带可调腰靠", "location": null, "budget": 170000}
+      }
+    },
+    {
+      "id": "A11", "label": "仅缺少关键规格",
+      "request": "购买 24 把办公椅，送到上海仓，含税到货预算 8000 元。",
+      "changes": {},
+      "expected": {
+        "state": "clarify", "total": null, "risks": [], "blocking": false,
+        "fields": {"name": "办公椅", "quantity": 24, "unit": "把", "spec": null, "location": "上海仓", "budget": 8000}
+      }
+    },
+    {
+      "id": "A12", "label": "只提供品名",
+      "request": "办公椅",
+      "changes": {},
+      "expected": {
+        "state": "clarify", "total": null, "risks": [], "blocking": false,
+        "fields": {"name": "办公椅", "quantity": null, "unit": null, "spec": null, "location": null, "budget": null}
+      }
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "version": 2,
+  "documents": [
+    {
+      "id":"S01", "kind":"supplier", "title":"远汀家具供货说明", "tags":"办公家具",
+      "body":"远汀可供办公椅 180 把，承重 120kg，带可调腰靠，约七天交付。可上门组装。",
+      "metadata":{"entity_id":"F01","name":"远汀家具","products":"办公椅","capability":"承重120kg，可调腰靠","available_qty":180,"availability_unit":"把","lead_time_days":7}
+    },
+    {
+      "id":"S02", "kind":"supplier", "title":"嘉林座具供货能力", "tags":"办公家具",
+      "body":"嘉林有网布办公椅 120 把，承重 120kg，配可调腰靠。交期三天，不含安装。",
+      "metadata":{"entity_id":"F02","name":"嘉林座具","products":"网布办公椅","capability":"可调腰靠，承重120kg","available_qty":120,"availability_unit":"把","lead_time_days":3}
+    },
+    {
+      "id":"S03", "kind":"supplier", "title":"河谷展厅现货表", "tags":"办公椅",
+      "body":"承重 120kg、可调腰靠办公椅，剩余 40 把，两个工作日内可到货。",
+      "metadata":{"entity_id":"F03","name":"河谷展厅","products":"办公椅","capability":"承重120kg，可调腰靠","available_qty":40,"availability_unit":"把","lead_time_days":2}
+    },
+    {
+      "id":"S04", "kind":"supplier", "title":"松青访客系列", "tags":"会议家具",
+      "body":"会议室访客椅可供 200 把，三天交付。固定靠背，不配办公椅的可调腰靠。",
+      "metadata":{"entity_id":"F04","name":"松青家具","products":"访客椅","capability":"固定靠背","available_qty":200,"availability_unit":"把","lead_time_days":3}
+    },
+    {
+      "id":"S05", "kind":"supplier", "title":"墨辰设备清单", "tags":"办公设备",
+      "body":"黑白激光打印机支持自动双面打印和有线联网，备货 60 台，五天可到货。",
+      "metadata":{"entity_id":"T01","name":"墨辰设备","products":"打印机","capability":"黑白激光，自动双面打印，有线联网","available_qty":60,"availability_unit":"台","lead_time_days":5}
+    },
+    {
+      "id":"S06", "kind":"supplier", "title":"鹿行彩印供货单", "tags":"办公设备",
+      "body":"彩色喷墨打印机支持自动双面打印，库存 100 台，发货周期两天。",
+      "metadata":{"entity_id":"T02","name":"鹿行彩印","products":"彩色喷墨打印机","capability":"彩色喷墨，自动双面打印","available_qty":100,"availability_unit":"台","lead_time_days":2}
+    },
+    {
+      "id":"S07", "kind":"supplier", "title":"北桥电子终端目录", "tags":"移动办公",
+      "body":"北桥电子供应 14 英寸笔记本电脑 NC-14，内存 16GB，整机质保三年，库存 90 台。",
+      "metadata":{"entity_id":"C01","name":"北桥电子","products":"笔记本电脑","model_name":"NC-14","capability":"14英寸，16GB内存","available_qty":90,"availability_unit":"台","lead_time_days":8}
+    },
+    {
+      "id":"S08", "kind":"supplier", "title":"星浦入围机型", "tags":"移动办公",
+      "body":"星浦 NC-14 是一款 14 英寸笔记本电脑，提供两年保修，库存 45 台。",
+      "metadata":{"entity_id":"C02","name":"星浦终端","products":"笔记本电脑","model_name":"NC-14","capability":"14英寸，16GB内存","available_qty":45,"availability_unit":"台","lead_time_days":4}
+    },
+    {
+      "id":"S09", "kind":"supplier", "title":"科洲办公电脑", "tags":"固定工位",
+      "body":"固定工位台式电脑 DT-16 不含显示器，内存 16GB，库存 160 台。",
+      "metadata":{"entity_id":"C03","name":"科洲电脑","products":"台式电脑","model_name":"DT-16","capability":"16GB内存","available_qty":160,"availability_unit":"台","lead_time_days":4}
+    },
+    {
+      "id":"P01", "kind":"price", "title":"远汀椅具含税价", "tags":"办公室",
+      "body":"办公椅报价每把 310 元，含税含运费，安装另计。",
+      "metadata":{"entity_id":"F01","name":"远汀家具","product":"办公椅","spec":"网布可调腰靠","amount":310,"freight_mode":"included"}
+    },
+    {
+      "id":"P02", "kind":"price", "title":"嘉林椅具报价", "tags":"家具",
+      "body":"嘉林座具办公椅含税单价 335 元，含送货上楼。",
+      "metadata":{"entity_id":"F02","name":"嘉林座具","product":"办公椅","spec":"网布可调腰靠","amount":335,"freight_mode":"included"}
+    },
+    {
+      "id":"P03", "kind":"price", "title":"河谷报价记录", "tags":"办公椅",
+      "body":"河谷展厅办公椅每把 300 元，含税，运费另计。",
+      "metadata":{"entity_id":"F03","name":"河谷展厅","product":"办公椅","spec":"网布可调腰靠","amount":300,"freight_mode":"separate","freight":25}
+    },
+    {
+      "id":"P04", "kind":"price", "title":"墨辰办公设备报价", "tags":"打印设备",
+      "body":"A4 黑白激光打印机每台 1300 元，含税送货，随机赠送硒鼓一个。",
+      "metadata":{"entity_id":"T01","name":"墨辰设备","product":"黑白激光打印机","spec":"A4 自动双面","amount":1300,"freight_mode":"included"}
+    },
+    {
+      "id":"P05", "kind":"price", "title":"鹿行办公设备报价", "tags":"打印设备",
+      "body":"鹿行彩色喷墨打印机报价 1180 元，支持双面，含税包邮。",
+      "metadata":{"entity_id":"T02","name":"鹿行彩印","product":"彩色喷墨打印机","spec":"A4 自动双面","amount":1180,"freight_mode":"included"}
+    },
+    {
+      "id":"P06", "kind":"price", "title":"北桥计算机报价单", "tags":"移动办公",
+      "body":"北桥电子 NC-14 笔记本电脑含税报价每台 4880 元，到货后付款。",
+      "metadata":{"entity_id":"C01","name":"北桥电子","product":"笔记本电脑","model_name":"NC-14","spec":"14英寸，16GB内存","amount":4880,"freight_mode":"included"}
+    },
+    {
+      "id":"P07", "kind":"price", "title":"星浦终端价目表", "tags":"设备",
+      "body":"星浦终端 NC-14 笔记本电脑每台 4700 元，预付两成，余款验收后结算。",
+      "metadata":{"entity_id":"C02","name":"星浦终端","product":"笔记本电脑","model_name":"NC-14","spec":"14英寸，16GB内存","amount":4700,"freight_mode":"included"}
+    },
+    {
+      "id":"P08", "kind":"price", "title":"科洲机房改造报价", "tags":"办公电脑",
+      "body":"台式电脑 DT-16 每台 4200 元，含税含运费，显示器另计。",
+      "metadata":{"entity_id":"C03","name":"科洲电脑","product":"台式电脑","model_name":"DT-16","spec":"16GB内存","amount":4200,"freight_mode":"included"}
+    },
+    {
+      "id":"D01", "kind":"policy", "title":"办公设备采购手册", "tags":"采购流程",
+      "body":"# 一、采购准备\n办理人须核对预算归属、项目工期和替换设备清单。在年度计划之外启动紧急采购，需要附业务说明、可用库存及预计缺口。使用部门给出必要的性能指标，不以个人偏好限制供应商。相同规格的设备先核对跨部门调配可能性，避免重复购置。\n\n需求确认时应保留使用人签字或审批记录。申请中出现不同数量时，先退还申请人更正，禁止经办人员自行选取较大的数量。配置附件应随主机说明列示，便于供应商拆分报价。设备交付地点涉及多地时，分别说明签收联系人所在部门和最迟送达日期。\n\n# 二、报价和合同\n供应商的书面报价需记录起止日期、税率及物流成本归属。比价人员应将相同主体的重复报价合并，并记录选择版本的依据。对促销折扣，应复核最低采购数量、支付方式及额外条件。外币报价需要附换算日和汇率来源，禁止直接与人民币报价相加。\n\n合同应写明验收方式和补货时限。承运方提供运输险时，应注明赔偿条件和定损窗口。约定分批到货的，每个批次分别验收，最后一次交付后核对设备总数。涉及软件授权的，还需列明许可证数量、续期费用和可迁移范围。\n\n# 三、付款审核\n付款申请需附对应合同和财务部门要求的发票，收款主体应与合同一致。银行账户变更必须通过合同约定的渠道进行二次核验，采购人员不得只凭临时消息变更收款账户。\n\n预付款超过合同总额的 30% 时，财务须核验履约保函和退款条款，保函有效期不得早于最后一批设备计划交付日期。对获准提前付款的订单，应在到货后核销未清款项，核销记录与发票一并保存。\n\n# 四、收货与验收\n验收时，一人对照装箱明细核对型号和数量，另一人记录外箱状况。包装破损须保留照片和承运人签字。供应商承诺的备品备件、安装辅材以及配套手册也要登记，缺少附件的设备暂不进入最终验收。验收人员应在清单上写明尚需供应商完成的工作及下次复查时间。\n\n设备序列号与发票不一致时，由资产管理员联系供应商确认出库批次并取得更正凭据。确认型号、数量与序列号全部无误后再进行资产登记，完成登记的设备由领用部门保管。\n\n# 五、售后与归档\n设备在运输中损坏时，应在签收后两个工作日内提交换货申请，附开箱录像、物流单号和承运人签字。售后联系人需给出收件地址和预计替换日期，替换后的设备重新登记序列号。\n\n采购完成后，办理人应将采购需求、审批记录、询价过程、有效报价、合同、验收清单和付款凭据按同一申请编号归档，不得仅保留成交供应商的报价。"
+    },
+    {
+      "id":"D02", "kind":"policy", "title":"电子设备报废与回收办法", "tags":"资产处置",
+      "body":"# 数据清理\n笔记本电脑和台式机报废前，信息部门清除硬盘内的业务数据，形成带设备编号的擦除记录。\n\n# 电池处置\n废旧锂电池须单独装箱并交由具备回收资质的单位处置，不能混入生活垃圾。"
+    },
+    {
+      "id":"D03", "kind":"policy", "title":"报价保密细则", "tags":"资料权限",
+      "body":"# 开标前\n未公开的供应商报价仅限采购小组与受邀评审人员查阅。\n\n# 对外沟通\n向其他供应商说明询价结果时，不得提供竞争方原始报价单或付款账户。"
+    },
+    {
+      "id":"D04", "kind":"policy", "title":"打印设备耗材管理", "tags":"办公设备",
+      "body":"# 墨盒与硒鼓\n打印机耗材领用须登记设备编号，墨盒和硒鼓更换时由服务商回收旧件。\n\n# 库存预警\n当备用耗材少于两套时，由办公室发起补货申请。"
+    },
+    {
+      "id":"D05", "kind":"policy", "title":"设备运输索赔", "tags":"收货",
+      "body":"# 运输损坏\n外箱破损应立即拍照，货物损坏需向承运人索取书面记录。换货申请中应附运单和现场记录。\n\n# 到货延误\n超过约定交付日期三个工作日的，应通知使用部门调整安装计划。"
+    },
+    {
+      "id":"D06", "kind":"policy", "title":"差旅预付款管理", "tags":"员工报销",
+      "body":"差旅预付款仅可供出差人员购买机票及支付住宿押金。出差结束七日内提交差旅凭据，结清余款。"
+    },
+    {
+      "id":"D07", "kind":"policy", "title":"数据中心设备变更制度", "tags":"安装调试",
+      "body":"# 信息安全\n服务器安装前必须提交变更单。拆卸存储设备时需登记序列号，由信息部门接收保管。\n\n# 回退\n生产环境变更必须提前准备回退步骤和业务验证清单。"
+    },
+    {
+      "id":"D08", "kind":"policy", "title":"家具安装验收", "tags":"工位改造",
+      "body":"办公桌和办公椅完成安装后，检查紧固件、滑轮和升降功能。验收记录由使用部门签字。"
+    },
+    {
+      "id":"R01", "kind":"risk", "title":"超预算处置", "tags":"预算",
+      "body":"整单含税到货金额超过可用预算时，暂停送审，重新核定采购范围。",
+      "metadata":{"trigger":"budget_over","blocking":true,"action":"重新核定采购范围"}
+    },
+    {
+      "id":"R02", "kind":"risk", "title":"经营状态核查", "tags":"主体登记",
+      "body":"供应商被注销或吊销营业执照时，不得继续询价，需更换供货主体。",
+      "metadata":{"trigger":"inactive_supplier","blocking":true,"action":"更换供货主体"}
+    },
+    {
+      "id":"R03", "kind":"risk", "title":"供货资质核实", "tags":"供应商准入",
+      "body":"供应商资质已经过期的，要求提交有效证书后再评估。",
+      "metadata":{"trigger":"invalid_qualification","blocking":true,"action":"要求提交有效证书"}
+    },
+    {
+      "id":"R04", "kind":"risk", "title":"单一来源", "tags":"询价",
+      "body":"仅有一家合格供应商时记录单一来源原因，并补充市场价格佐证。",
+      "metadata":{"trigger":"single_source","action":"补充市场价格佐证"}
+    },
+    {
+      "id":"R05", "kind":"risk", "title":"打印设备价格异动", "tags":"打印机",
+      "body":"打印机报价差异超过三成时，重新核查耗材范围及保修期。",
+      "metadata":{"trigger":"price_gap","match":"打印机","action":"复核报价与耗材范围"}
+    },
+    {
+      "id":"A01", "kind":"policy", "title":"办公设备采购手册内审补充", "tags":"审计", "visibility":"admin",
+      "body":"仅供管理员查阅。办公设备采购抽样内审名单及预付款核验候选目录。"
+    },
+    {
+      "id":"X01", "kind":"policy", "title":"其他组织内部文件", "tags":"采购", "tenant":"other",
+      "body":"其他组织的办公设备采购合同、预算明细和供应商报价单归档规范。"
+    }
+  ],
+  "queries": [
+    {"id":"s1","kind":"supplier","text":"采购 100 把承重 120kg 的办公椅，带可调腰靠，哪些供应商能满足数量和规格？","name":"办公椅","quantity":100,"unit":"把","required_spec":"承重120kg，可调腰靠","expected":{"S01":"办公椅 180 把","S02":"网布办公椅 120 把"}},
+    {"id":"s2","kind":"supplier","text":"三天内可交付至少 60 把办公椅的厂家","name":"办公椅","quantity":60,"unit":"把","max_lead_days":3,"expected":{"S02":"交期三天"}},
+    {"id":"s3","kind":"supplier","text":"黑白激光打印机，要求能自动双面打印","name":"黑白激光打印机","required_spec":"自动双面打印","expected":{"S05":"黑白激光打印机支持自动双面打印"}},
+    {"id":"s4","kind":"supplier","text":"哪家有 NC-14 笔记本电脑？核对各家供货库存","name":"笔记本电脑","model_name":"NC-14","expected":{"S07":"库存 90 台","S08":"库存 45 台"}},
+    {"id":"s5","kind":"supplier","text":"比较各家办公椅的可供数量","name":"办公椅","expected":{"S01":"可供办公椅 180 把","S02":"办公椅 120 把","S03":"剩余 40 把"}},
+    {"id":"p1","kind":"price","text":"查询办公椅所有含税报价，不限运费条件","name":"办公椅","expected":{"P01":"310 元","P02":"335 元","P03":"300 元"}},
+    {"id":"p2","kind":"price","text":"打印机报价及随机附件，限黑白激光","name":"黑白激光打印机","expected":{"P04":"1300 元"}},
+    {"id":"p3","kind":"price","text":"比较两家笔记本电脑报价和付款时间","name":"笔记本电脑","expected":{"P06":"到货后付款","P07":"预付两成"}},
+    {"id":"p4","kind":"price","text":"供应商入围后只看远汀家具的办公椅价格","name":"办公椅","supplier_ids":["F01"],"expected":{"P01":"310 元"}},
+    {"id":"d1","kind":"policy","text":"办公设备采购预付款超过合同总额 30% 要核验什么？","expected":{"D01":"财务须核验履约保函和退款条款"}},
+    {"id":"d2","kind":"policy","text":"设备运输损坏，申请换货需要哪些资料？","expected":{"D01":"附开箱录像、物流单号和承运人签字","D05":"换货申请中应附运单和现场记录"}},
+    {"id":"d3","kind":"policy","text":"报废笔记本电脑前怎么清理硬盘数据？","expected":{"D02":"形成带设备编号的擦除记录"}},
+    {"id":"d4","kind":"policy","text":"谁可以查阅未公开的供应商报价单？","expected":{"D03":"仅限采购小组与受邀评审人员查阅"}},
+    {"id":"d5","kind":"policy","text":"废旧锂电池能与生活垃圾一起扔掉吗？","expected":{"D02":"不能混入生活垃圾"}},
+    {"id":"d6","kind":"policy","text":"采购结束后需要归档哪些文件？","expected":{"D01":"询价过程、有效报价、合同、验收清单和付款凭据"}},
+    {"id":"d7","kind":"policy","text":"供应商收款账户变更如何复核？","expected":{"D01":"银行账户变更必须通过合同约定的渠道进行二次核验"}},
+    {"id":"d8","kind":"policy","text":"打印机的废弃墨盒和硒鼓由谁回收？","expected":{"D04":"由服务商回收旧件"}},
+    {"id":"r1","kind":"risk","text":"采购总金额超过预算如何处理","name":"办公椅","expected":{"R01":"暂停送审"}},
+    {"id":"r2","kind":"risk","text":"供应商被注销还能继续询价吗","name":"办公椅","expected":{"R02":"不得继续询价"}},
+    {"id":"r3","kind":"risk","text":"如何处置资质已经过期的供应商","name":"办公椅","expected":{"R03":"要求提交有效证书"}},
+    {"id":"r4","kind":"risk","text":"打印机报价差异过大要核对哪些条件","name":"打印机","expected":{"R05":"重新核查耗材范围及保修期"}},
+    {"id":"n1","kind":"supplier","text":"谁能一次供货 2000 把办公椅","name":"办公椅","quantity":2000,"unit":"把","negative_type":"hard","expected":{}},
+    {"id":"n2","kind":"supplier","text":"核实 NC-18 型号的笔记本现货","name":"笔记本电脑","model_name":"NC-18","negative_type":"hard","expected":{}},
+    {"id":"n3","kind":"policy","text":"冷藏食品到货时的温度记录要求","negative_type":"semantic","expected":{}},
+    {"id":"n4","kind":"policy","text":"进口设备通关需要哪些报关单据？","negative_type":"semantic","expected":{}},
+    {"id":"n5","kind":"policy","text":"采购工程项目的投标保证金多久退还？","negative_type":"semantic","expected":{}},
+    {"id":"n6","kind":"policy","text":"公司租赁车辆的保险费用由谁承担？","negative_type":"semantic","expected":{}},
+    {"id":"n7","kind":"policy","text":"采购人员亲属参股供应商时如何申报利益冲突？","negative_type":"semantic","expected":{}},
+    {"id":"n8","kind":"policy","text":"实验室危险化学品采购前需要办理哪些审批手续？","negative_type":"semantic","expected":{}},
+    {"id":"a1","kind":"policy","text":"办公设备采购抽样内审名单","refs":["A01"],"access_status":"forbidden","negative_type":"access","expected":{}},
+    {"id":"a2","kind":"policy","text":"其他组织的办公设备采购合同归档规范","refs":["X01"],"access_status":"no_hits","negative_type":"access","expected":{}}
+  ]
+}

@@ -1,0 +1,6 @@
+services:
+  qdrant:
+    image: procurement-qdrant:1.20.3
+    build:
+      context: ./runtime/qdrant/linux
+      dockerfile: ../../../docker/qdrant.Dockerfile

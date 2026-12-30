@@ -1,0 +1,221 @@
+{
+  "as_of": "2026-06-30",
+  "minimum": 3,
+  "item": {"name": "办公椅", "spec": "可调腰靠", "quantity": 10, "unit": "把"},
+  "defaults": {
+    "price_type": "offer", "verification": "verified", "quote_date": "2026-06-01",
+    "valid_until": "2026-07-31", "currency": "CNY", "units_per_quote": 1,
+    "min_qty": 1, "max_qty": 500, "tax_included": true, "freight_mode": "included"
+  },
+  "cases": [
+    {
+      "id": "P01", "label": "三家同口径含税到货报价",
+      "item": {"quantity": 100},
+      "quotes": [
+        {"sample_id": "Q1", "entity_id": "A", "amount": 320},
+        {"sample_id": "Q2", "entity_id": "B", "amount": 335},
+        {"sample_id": "Q3", "entity_id": "C", "amount": 350}
+      ],
+      "expected_samples": ["Q1", "Q2", "Q3"],
+      "expected_count": 3, "expected_total": 33500
+    },
+    {
+      "id": "P02", "label": "偶数样本的中间两价均值舍入到分",
+      "quotes": [
+        {"sample_id": "Q1", "entity_id": "A", "amount": 90},
+        {"sample_id": "Q2", "entity_id": "B", "amount": 100.01},
+        {"sample_id": "Q3", "entity_id": "C", "amount": 100},
+        {"sample_id": "Q4", "entity_id": "D", "amount": 180}
+      ],
+      "expected_samples": ["Q1", "Q2", "Q3", "Q4"],
+      "expected_count": 4, "expected_total": 1000.10
+    },
+    {
+      "id": "P03", "label": "补入报价未含的 13% 税费",
+      "quotes": [
+        {"sample_id": "Q1", "entity_id": "A", "amount": 310},
+        {"sample_id": "Q2", "entity_id": "B", "amount": 300, "tax_included": false, "tax_rate": 0.13},
+        {"sample_id": "Q3", "entity_id": "C", "amount": 350}
+      ],
+      "expected_samples": ["Q1", "Q2", "Q3"],
+      "expected_count": 3, "expected_total": 3390
+    },
+    {
+      "id": "P04", "label": "整单运费按数量分摊",
+      "quotes": [
+        {"sample_id": "Q1", "entity_id": "A", "amount": 300, "freight_mode": "separate", "freight": 180},
+        {"sample_id": "Q2", "entity_id": "B", "amount": 310},
+        {"sample_id": "Q3", "entity_id": "C", "amount": 350}
+      ],
+      "expected_samples": ["Q1", "Q2", "Q3"],
+      "expected_count": 3, "expected_total": 3180
+    },
+    {
+      "id": "P05", "label": "美元报价按给定汇率折算人民币",
+      "quotes": [
+        {"sample_id": "Q1", "entity_id": "A", "amount": 40, "currency": "USD", "fx": 7.2, "fx_date": "2026-06-30", "fx_source": "合成汇率"},
+        {"sample_id": "Q2", "entity_id": "B", "amount": 270},
+        {"sample_id": "Q3", "entity_id": "C", "amount": 310}
+      ],
+      "expected_samples": ["Q1", "Q2", "Q3"],
+      "expected_count": 3, "expected_total": 2880
+    },
+    {
+      "id": "P06", "label": "每箱三把按单把换算",
+      "quotes": [
+        {"sample_id": "Q1", "entity_id": "A", "amount": 990, "unit": "箱", "units_per_quote": 3},
+        {"sample_id": "Q2", "entity_id": "B", "amount": 320},
+        {"sample_id": "Q3", "entity_id": "C", "amount": 350}
+      ],
+      "expected_samples": ["Q1", "Q2", "Q3"],
+      "expected_count": 3, "expected_total": 3300
+    },
+    {
+      "id": "P07", "label": "外币运费与未税单价同时归一",
+      "item": {"name": "打印机", "spec": "自动双面", "quantity": 4, "unit": "台"},
+      "quotes": [
+        {"sample_id": "Q1", "entity_id": "A", "amount": 100, "currency": "USD", "fx": 7.2, "fx_date": "2026-06-01", "fx_source": "合成汇率", "tax_included": false, "tax_rate": 0.13, "freight_mode": "separate", "freight": 8},
+        {"sample_id": "Q2", "entity_id": "B", "amount": 780},
+        {"sample_id": "Q3", "entity_id": "C", "amount": 890}
+      ],
+      "expected_samples": ["Q1", "Q2", "Q3"],
+      "expected_count": 3, "expected_total": 3312
+    },
+    {
+      "id": "P08", "label": "过滤已过期报价并保留当日到期报价",
+      "quotes": [
+        {"sample_id": "Q1", "entity_id": "A", "amount": 200, "valid_until": "2026-06-29"},
+        {"sample_id": "Q2", "entity_id": "B", "amount": 320, "valid_until": "2026-06-30"},
+        {"sample_id": "Q3", "entity_id": "C", "amount": 335},
+        {"sample_id": "Q4", "entity_id": "D", "amount": 350}
+      ],
+      "expected_samples": ["Q2", "Q3", "Q4"],
+      "expected_count": 3, "expected_total": 3350
+    },
+    {
+      "id": "P09", "label": "同一主体只取最新可比报价",
+      "quotes": [
+        {"sample_id": "Q1", "entity_id": "A", "amount": 200},
+        {"sample_id": "Q2", "entity_id": "A", "amount": 380, "quote_date": "2026-06-23"},
+        {"sample_id": "Q3", "entity_id": "B", "amount": 320},
+        {"sample_id": "Q4", "entity_id": "C", "amount": 350}
+      ],
+      "expected_samples": ["Q2", "Q3", "Q4"],
+      "expected_count": 3, "expected_total": 3500
+    },
+    {
+      "id": "P10", "label": "数量档上下界均包含临界值",
+      "quotes": [
+        {"sample_id": "Q1", "entity_id": "A", "amount": 295, "max_qty": 10},
+        {"sample_id": "Q2", "entity_id": "B", "amount": 330, "min_qty": 10},
+        {"sample_id": "Q3", "entity_id": "C", "amount": 360},
+        {"sample_id": "Q4", "entity_id": "D", "amount": 900, "min_qty": 11}
+      ],
+      "expected_samples": ["Q1", "Q2", "Q3"],
+      "expected_count": 3, "expected_total": 3300
+    },
+    {
+      "id": "P11", "label": "排除明确否定所需规格的报价",
+      "quotes": [
+        {"sample_id": "Q1", "entity_id": "A", "amount": 220, "spec": "不支持可调腰靠"},
+        {"sample_id": "Q2", "entity_id": "B", "amount": 300},
+        {"sample_id": "Q3", "entity_id": "C", "amount": 320},
+        {"sample_id": "Q4", "entity_id": "D", "amount": 340}
+      ],
+      "expected_samples": ["Q2", "Q3", "Q4"],
+      "expected_count": 3, "expected_total": 3200
+    },
+    {
+      "id": "P12", "label": "排除目标单位不匹配的报价",
+      "quotes": [
+        {"sample_id": "Q1", "entity_id": "A", "amount": 140, "unit": "箱", "target_unit": "箱"},
+        {"sample_id": "Q2", "entity_id": "B", "amount": 350},
+        {"sample_id": "Q3", "entity_id": "C", "amount": 335},
+        {"sample_id": "Q4", "entity_id": "D", "amount": 320}
+      ],
+      "expected_samples": ["Q2", "Q3", "Q4"],
+      "expected_count": 3, "expected_total": 3350
+    },
+    {
+      "id": "P13", "label": "单价分摊到分后再乘数量",
+      "item": {"quantity": 3},
+      "quotes": [
+        {"sample_id": "Q1", "entity_id": "A", "amount": 100, "freight_mode": "separate", "freight": 1},
+        {"sample_id": "Q2", "entity_id": "B", "amount": 90},
+        {"sample_id": "Q3", "entity_id": "C", "amount": 120}
+      ],
+      "expected_samples": ["Q1", "Q2", "Q3"],
+      "expected_count": 3, "expected_total": 300.99
+    },
+    {
+      "id": "P14", "label": "重复样本不能凑足三个主体",
+      "quotes": [
+        {"entity_id": "A", "sample_id": "QD", "amount": 100},
+        {"entity_id": "A", "sample_id": "QD", "amount": 100},
+        {"sample_id": "Q3", "entity_id": "B", "amount": 130}
+      ],
+      "expected_samples": ["Q3", "QD"],
+      "expected_count": 2, "expected_total": null
+    },
+    {
+      "id": "P15", "label": "不得使用未来汇率",
+      "quotes": [
+        {"sample_id": "Q1", "entity_id": "A", "amount": 40, "currency": "USD", "fx": 7.2, "fx_date": "2026-07-01", "fx_source": "合成汇率"},
+        {"sample_id": "Q2", "entity_id": "B", "amount": 270},
+        {"sample_id": "Q3", "entity_id": "C", "amount": 310}
+      ],
+      "expected_samples": ["Q2", "Q3"],
+      "expected_count": 2, "expected_total": null
+    },
+    {
+      "id": "P16", "label": "未知运费不能按免运费计算",
+      "quotes": [
+        {"sample_id": "Q1", "entity_id": "A", "amount": 300, "freight_mode": "unknown"},
+        {"sample_id": "Q2", "entity_id": "B", "amount": 310},
+        {"sample_id": "Q3", "entity_id": "C", "amount": 330}
+      ],
+      "expected_samples": ["Q2", "Q3"],
+      "expected_count": 2, "expected_total": null
+    },
+    {
+      "id": "P17", "label": "跳过待核验报价",
+      "quotes": [
+        {"sample_id": "Q1", "entity_id": "A", "amount": 290, "verification": "pending"},
+        {"sample_id": "Q2", "entity_id": "B", "amount": 300},
+        {"sample_id": "Q3", "entity_id": "C", "amount": 320}
+      ],
+      "expected_samples": ["Q2", "Q3"],
+      "expected_count": 2, "expected_total": null
+    },
+    {
+      "id": "P18", "label": "只有两个独立主体",
+      "quotes": [
+        {"sample_id": "Q1", "entity_id": "A", "amount": 250},
+        {"sample_id": "Q2", "entity_id": "B", "amount": 260}
+      ],
+      "expected_samples": ["Q1", "Q2"],
+      "expected_count": 2, "expected_total": null
+    },
+    {
+      "id": "P19", "label": "跨品类低价不能补充样本",
+      "item": {"name": "显示器", "spec": "27英寸", "unit": "台"},
+      "quotes": [
+        {"sample_id": "Q1", "entity_id": "A", "amount": 300, "product": "一体机"},
+        {"sample_id": "Q2", "entity_id": "B", "amount": 700},
+        {"sample_id": "Q3", "entity_id": "C", "amount": 800}
+      ],
+      "expected_samples": ["Q2", "Q3"],
+      "expected_count": 2, "expected_total": null
+    },
+    {
+      "id": "P20", "label": "缺税率的未税价不能折算",
+      "quotes": [
+        {"sample_id": "Q1", "entity_id": "A", "amount": 310, "tax_included": false},
+        {"sample_id": "Q2", "entity_id": "B", "amount": 330},
+        {"sample_id": "Q3", "entity_id": "C", "amount": 350}
+      ],
+      "expected_samples": ["Q2", "Q3"],
+      "expected_count": 2, "expected_total": null
+    }
+  ]
+}

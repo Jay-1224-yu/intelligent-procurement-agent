@@ -1,0 +1,38 @@
+# Optional dependencies for the real model workflow, separate from compose.yaml.
+name: procurement-full-local
+services:
+  mysql:
+    image: mysql:8.4
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_bin"]
+    ports:
+      - "127.0.0.1:13306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: ${FULL_MYSQL_ROOT_PASSWORD:?Set FULL_MYSQL_ROOT_PASSWORD in .env.full}
+      MYSQL_DATABASE: procurement_full
+      MYSQL_USER: procurement_app
+      MYSQL_PASSWORD: ${FULL_MYSQL_PASSWORD:?Set FULL_MYSQL_PASSWORD in .env.full}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - 'MYSQL_PWD="$${MYSQL_PASSWORD}" mysql -h 127.0.0.1 -u "$${MYSQL_USER}" "$${MYSQL_DATABASE}" -e "SELECT 1"'
+      interval: 5s
+      timeout: 5s
+      start_period: 60s
+      retries: 12
+  qdrant:
+    image: ${FULL_QDRANT_IMAGE:-qdrant/qdrant:v1.20.3}
+    ports:
+      - "127.0.0.1:16333:6333"
+    environment:
+      QDRANT__TELEMETRY_DISABLED: "true"
+      QDRANT__SERVICE__API_KEY: ${FULL_QDRANT_API_KEY:?Set FULL_QDRANT_API_KEY in .env.full}
+    volumes:
+      - qdrant_data:/qdrant/storage
+      - qdrant_snapshots:/qdrant/snapshots
+
+volumes:
+  mysql_data:
+  qdrant_data:
+  qdrant_snapshots:

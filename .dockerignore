@@ -1,0 +1,13 @@
+# Only application sources and pinned dependencies may enter the build context.
+**
+!requirements.txt
+!requirements.lock
+!server.py
+!manage.py
+!backend/**/*.py
+!backend/infrastructure/mysql_schema.sql
+!frontend/app.js
+!frontend/index.html
+!frontend/ui.css
+!scripts/*.py
+scripts/update_resume_pdf.py

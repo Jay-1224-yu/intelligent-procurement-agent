@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+*.mp4 binary
+*.srt -text whitespace=cr-at-eol
+# Each sample field ends with a two-space Markdown hard break.
+examples/*.md whitespace=-blank-at-eol

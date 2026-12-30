@@ -1,0 +1,16 @@
+name: procurement-offline-demo
+services:
+  demo:
+    build: .
+    init: true
+    ports:
+      - "127.0.0.1:8010:8010"
+    volumes:
+      - demo_data:/demo-data
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  demo_data:
