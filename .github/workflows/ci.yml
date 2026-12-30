@@ -1,0 +1,84 @@
+name: Offline checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Check tracked files for private material
+        run: python -m scripts.check_public_files
+      - name: Check Python and JavaScript
+        run: |
+          python -m pip install ruff==0.17.8
+          python -m ruff check --isolated --target-version py311 --select E9,F63,F7,F82 backend scripts tests evaluation manage.py server.py
+          python -m ruff format --isolated --target-version py311 --check manage.py server.py scripts/check_public_files.py scripts/offline_demo.py backend/demo.py tests/test_demo_models.py tests/test_demo_isolation.py evaluation
+          node --check frontend/app.js
+      - name: Validate Compose files with fixture values
+        env:
+          FULL_MYSQL_ROOT_PASSWORD: test
+          FULL_MYSQL_PASSWORD: test
+          FULL_QDRANT_API_KEY: test
+        run: |
+          docker compose --env-file .env.example -f compose.yaml config --quiet
+          docker compose --env-file .env.full.example -f compose.full.yaml config --quiet
+
+  test:
+    needs: validate
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python: "3.11"
+          - os: windows-latest
+            python: "3.12"
+    env:
+      PYTHONUTF8: "1"
+      PYTHON_DOTENV_DISABLED: "1"
+      DATABASE_BACKEND: sqlite
+      VECTOR_BACKEND: mysql
+      MONITOR_AUTOSTART: "false"
+      TEST_MYSQL: "0"
+      TEST_QDRANT: "0"
+      TEST_REAL_BGE: "0"
+      TEST_REAL_OCR: "0"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements.lock
+      - name: Install pinned dependencies
+        run: |
+          python -m pip install --only-binary=:all: -r requirements.txt -r requirements.lock coverage==7.18.1
+          python -m pip check
+      - name: Run isolated regression suite
+        run: python -m coverage run --source=backend -m unittest discover -s tests -t .
+      - name: Summarize backend coverage
+        if: always()
+        run: python -m coverage report --skip-covered
+      - name: Verify evaluation metrics and isolation
+        run: python -m unittest discover -s evaluation/tests -t .
+      - name: Check offline procurement quality against the reviewed baseline
+        run: python -m evaluation --check
